@@ -1,0 +1,17 @@
+<article class="card group flex h-full flex-col overflow-hidden rounded-2xl border border-gta-mist bg-white">
+  <div class="media aspect-[4/3]">
+    <app-photo [id]="service().image" [alt]="service().imageAlt" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl text-gta-dark">{{ service().title }}</h3>
+    <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{{ service().description }}</p>
+    <a
+      class="link-arrow mt-5 after:absolute after:inset-0"
+      [routerLink]="service().link"
+      [fragment]="service().fragment"
+      [attr.aria-label]="'En savoir plus : ' + service().title"
+    >
+      En savoir plus <app-icon name="arrow-right" [size]="16" />
+    </a>
+  </div>
+</article>

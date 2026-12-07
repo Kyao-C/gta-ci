@@ -1,0 +1,134 @@
+<app-page-hero
+  eyebrow="À propos"
+  title="Général Transit Abidjan, un partenaire local au service du commerce international."
+  description="Commissionnaire en douane agréé, spécialisé dans le transport et le transit aérien, maritime, routier et ferroviaire."
+  [image]="photos.port"
+  imageAlt="Terminal portuaire avec portiques et conteneurs"
+  [crumbs]="crumbs"
+/>
+
+<section class="section">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div appReveal>
+      <span class="eyebrow">Présentation</span>
+      <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] text-gta-dark">Une entreprise ivoirienne dédiée au transit et au transport.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        Général Transit Abidjan (GTA) accompagne les entreprises dans leurs opérations d’importation, d’exportation,
+        de dédouanement et de transport de marchandises. Elle est dirigée par des professionnels ayant acquis de
+        nombreuses années d’expérience dans le domaine du transit, de la logistique et du commerce international.
+      </p>
+      <h3 class="mt-9 text-xl text-gta-dark">Histoire et création en 2016</h3>
+      <p class="mt-3 leading-relaxed text-muted">
+        GTA est une société à responsabilité limitée créée en 2016 avec un capital de 25 000 000 F CFA. Depuis,
+        elle développe une offre de transit et de transport s’appuyant sur l’expérience de ses dirigeants et sur un
+        réseau de partenaires.
+      </p>
+    </div>
+    <div appReveal [delay]="120" class="aspect-[5/4] overflow-hidden rounded-3xl">
+      <app-photo [id]="photos.warehouse" alt="Entrepôt logistique avec rayonnages" sizes="(min-width:1024px) 45vw, 100vw" />
+    </div>
+  </div>
+</section>
+
+<section class="section bg-gta-mist">
+  <div class="wrap grid gap-6 lg:grid-cols-2">
+    <article appReveal class="rounded-3xl bg-white p-8 shadow-sm md:p-10">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-gta text-white"><app-icon name="target" [size]="24" /></span>
+      <h2 class="mt-6 text-3xl text-gta-dark">Notre mission</h2>
+      <p class="mt-4 leading-relaxed text-muted">
+        Optimiser avec nos clients une collaboration gagnant-gagnant, grâce à un service personnalisé qui tient
+        compte des exigences de leur domaine d’activité et qui optimise les coûts, les délais et la qualité de
+        service.
+      </p>
+    </article>
+    <article id="vision" appReveal [delay]="100" class="rounded-3xl bg-gta-dark p-8 text-white md:p-10">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-gta-accent text-gta-dark"><app-icon name="eye" [size]="24" /></span>
+      <h2 class="mt-6 text-3xl">Notre vision</h2>
+      <p class="mt-4 leading-relaxed text-white/85">
+        Devenir le leader du secteur du transit en Côte d’Ivoire d’ici 2030, en conquérant de nouveaux marchés et
+        en améliorant en continu la qualité de nos activités.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div appReveal><app-section-header eyebrow="Nos valeurs" title="Ce qui guide notre manière de travailler" align="center" /></div>
+    <ul class="mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-5">
+      @for (value of values; track value.title; let i = $index) {
+        <li appReveal [delay]="i * 70" class="rounded-2xl border border-gta-mist p-6 text-center transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gta-mist text-gta"><app-icon [name]="value.icon" [size]="26" /></span>
+          <h3 class="mt-5 text-lg text-gta-dark">{{ value.title }}</h3>
+          <p class="mt-2 text-sm text-muted">{{ value.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-gta-gray" aria-labelledby="dg-title">
+  <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-20">
+    <div appReveal>
+      <span class="eyebrow">Mot du Directeur Général</span>
+      <h2 id="dg-title" class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] text-gta-dark">Chers partenaires,</h2>
+      <p class="mt-6 text-sm text-muted">Magassa Macire<br /><strong class="text-gta-dark">Directeur Général</strong></p>
+    </div>
+    <blockquote appReveal [delay]="100" class="relative m-0 rounded-3xl bg-white p-8 shadow-sm md:p-12">
+      <span class="absolute -top-6 left-8 font-serif text-8xl leading-none text-gta-accent" aria-hidden="true">“</span>
+      <div class="grid gap-4 leading-relaxed text-ink md:text-lg">
+        <p>
+          Commissionnaire en douane agréé, Général Transit Abidjan (GTA) est spécialisée dans le transport et le
+          transit aérien, maritime, routier et ferroviaire. Elle est dirigée par de jeunes cadres dynamiques et
+          professionnels qui ont acquis de nombreuses années d’expérience dans le domaine du transit, de la
+          logistique et du commerce international.
+        </p>
+        <p>
+          Fort de cette expérience dans le domaine des auxiliaires de transport, et en tenant compte d’un
+          environnement de plus en plus concurrentiel, GTA optimise avec ses clients une collaboration gagnant-gagnant.
+        </p>
+        <p>
+          Nous proposons à cet effet un service personnalisé tenant compte des exigences liées à votre domaine
+          d’activité, tout en optimisant les facteurs coûts, délais et qualité de service. Ces trois éléments sont
+          essentiels pour toute entreprise voulant être compétitive.
+        </p>
+        <p>
+          Nous sommes convaincus que de nombreux opérateurs économiques trouvent satisfaction à traiter avec une
+          structure locale, indépendante, efficace et professionnelle comme Général Transit Abidjan.
+        </p>
+        <p>
+          Nous serons très heureux de vous compter parmi notre clientèle afin d’apporter notre contribution à
+          l’édification de notre pays. <strong class="text-gta">Alors, et si nous faisions chemin main dans la main !</strong>
+        </p>
+      </div>
+      <footer class="mt-8 border-t border-gta-mist pt-5 text-sm font-bold text-gta-dark">Magassa Macire, Directeur Général</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div appReveal>
+      <app-section-header eyebrow="Expertise et expérience" title="Un savoir-faire acquis dans le transit et la logistique" />
+      <ul class="mt-8 grid list-none gap-3 p-0">
+        @for (item of expertise; track item) {
+          <li class="flex items-start gap-3 text-muted"><app-icon name="check" [size]="20" class="mt-0.5 text-gta-secondary" /> {{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div appReveal [delay]="100">
+      <app-section-header eyebrow="Engagements" title="Une démarche qualité et anti-corruption" />
+      <p class="mt-5 text-muted">
+        La politique de GTA, datée du 12 mai 2025, vise notamment à :
+      </p>
+      <ul class="mt-4 grid list-none gap-3 p-0">
+        @for (item of objectives; track item) {
+          <li class="flex items-start gap-3 text-muted"><app-icon name="check" [size]="20" class="mt-0.5 text-gta-secondary" /> {{ item }}</li>
+        }
+      </ul>
+      <a routerLink="/engagements" class="link-arrow mt-6">Voir nos engagements <app-icon name="arrow-right" [size]="16" /></a>
+    </div>
+  </div>
+</section>
+
+<app-cta-section />

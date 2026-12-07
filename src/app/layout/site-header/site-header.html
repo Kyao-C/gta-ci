@@ -1,0 +1,60 @@
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="topline">
+    <div class="wrap flex items-center justify-between gap-4">
+      <span>Commissionnaire en douane agréé</span>
+      <div class="flex items-center gap-4">
+        <a [href]="'tel:' + contact.phoneLink" class="inline-flex items-center gap-1.5"><app-icon name="phone" [size]="13" /> {{ contact.phone }}</a>
+        <a [href]="'mailto:' + contact.email" class="hidden items-center gap-1.5 sm:inline-flex"><app-icon name="mail" [size]="13" /> {{ contact.email }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap flex items-center justify-between gap-6">
+      <a class="brand" routerLink="/" (click)="isMenuOpen.set(false)" aria-label="Général Transit Abidjan, retour à l’accueil">
+        <img src="/logo-gta.png" alt="GTA – Général Transit Abidjan" width="410" height="250" />
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="primary-navigation"
+        [attr.aria-expanded]="isMenuOpen()"
+        [attr.aria-label]="isMenuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" [class.is-open]="isMenuOpen()" aria-label="Navigation principale">
+        <ul>
+          <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Accueil</a></li>
+          <li><a routerLink="/a-propos" routerLinkActive="active" (click)="closeMenu()">À propos</a></li>
+          <li class="has-menu">
+            <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Nos services</a>
+            <ul class="submenu">
+              @for (service of services; track service.id) {
+                <li><a routerLink="/services" [fragment]="service.id" (click)="closeMenu()">{{ service.title }}</a></li>
+              }
+            </ul>
+          </li>
+          <li><a routerLink="/moyens-logistiques" routerLinkActive="active" (click)="closeMenu()">Nos moyens logistiques</a></li>
+          <li><a routerLink="/engagements" routerLinkActive="active" (click)="closeMenu()">Nos engagements</a></li>
+          <li><a routerLink="/actualites" routerLinkActive="active" (click)="closeMenu()">Actualités</a></li>
+          <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+        </ul>
+        <div class="mobile-actions">
+          <a class="btn btn-outline" routerLink="/suivi" (click)="closeMenu()">Suivre mon expédition</a>
+          <a class="btn btn-primary" routerLink="/devis" (click)="closeMenu()">Demander un devis</a>
+        </div>
+      </nav>
+
+      <div class="desktop-actions">
+        <a class="track" routerLink="/suivi" title="Accès au futur portail client Kyao Nexus">
+          <app-icon name="boxes" [size]="18" /> <span>Suivre mon expédition</span>
+        </a>
+        <a class="btn btn-primary btn-sm" routerLink="/devis">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</header>

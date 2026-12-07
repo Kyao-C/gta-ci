@@ -1,0 +1,54 @@
+<app-page-hero
+  eyebrow="Suivi des expéditions"
+  title="Suivre mon expédition."
+  description="Un futur accès au portail client Kyao Nexus, réservé aux clients autorisés de GTA."
+  [image]="photos.ship"
+  imageAlt="Porte-conteneurs en mer"
+  [crumbs]="crumbs"
+/>
+
+<section class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <div>
+      <span class="eyebrow">Portail client</span>
+      <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] text-gta-dark">Bientôt, le suivi de vos dossiers en ligne.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        Le suivi des expéditions sera proposé aux clients autorisés via le portail Kyao Nexus. En attendant sa
+        connexion à ce site, vos interlocuteurs GTA restent votre meilleur point de contact pour connaître l’état
+        d’un dossier.
+      </p>
+      <ul class="mt-8 grid list-none gap-4 p-0">
+        <li class="flex gap-3"><app-icon name="lock" [size]="22" class="flex-none text-gta" /><span class="text-muted">Accès réservé aux clients autorisés.</span></li>
+        <li class="flex gap-3"><app-icon name="boxes" [size]="22" class="flex-none text-gta" /><span class="text-muted">Recherche par référence de dossier fournie par GTA.</span></li>
+        <li class="flex gap-3"><app-icon name="phone" [size]="22" class="flex-none text-gta" /><span class="text-muted">Pour un point d’avancement : <a class="font-bold text-gta-dark underline" [href]="'tel:' + contact.phoneLink">{{ contact.phone }}</a></span></li>
+      </ul>
+    </div>
+
+    <form class="self-start rounded-3xl border border-gta-mist bg-white p-6 shadow-lg sm:p-9" (ngSubmit)="submit()" novalidate>
+      <h2 class="text-2xl text-gta-dark">Référence de dossier</h2>
+      <div class="field mt-6">
+        <label class="label" for="t-ref">Numéro de référence</label>
+        <input id="t-ref" class="input" [formControl]="reference" autocomplete="off" placeholder="Référence communiquée par GTA" [attr.aria-invalid]="reference.invalid && reference.touched" aria-describedby="t-ref-err" />
+        @if (reference.invalid && reference.touched) {
+          <span id="t-ref-err" class="field-error">Saisissez une référence valide (lettres, chiffres, « - », « _ » ou « / »).</span>
+        }
+      </div>
+      <button type="submit" class="btn btn-primary mt-6 w-full" [disabled]="loading()">
+        {{ loading() ? 'Recherche…' : 'Rechercher' }}
+      </button>
+
+      <div class="mt-6" aria-live="polite">
+        @if (message()) {
+          <div class="alert alert-info" role="status">
+            <strong>Suivi non disponible pour le moment.</strong> {{ message() }}
+          </div>
+        }
+        @if (result(); as shipment) {
+          <div class="alert alert-info" role="status">
+            <strong>{{ shipment.reference }}</strong> — {{ shipment.status }} ({{ shipment.updatedAt }})
+          </div>
+        }
+      </div>
+    </form>
+  </div>
+</section>

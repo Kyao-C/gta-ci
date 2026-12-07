@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-gta: #126b3a;
+  --color-gta-secondary: #198754;
+  --color-gta-dark: #0b3d25;
+  --color-gta-accent: #a3d977;
+  --color-gta-mist: #f0f7f2;
+  --color-gta-gray: #f5f7f6;
+  --color-ink: #172b22;
+  --color-muted: #64736a;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}

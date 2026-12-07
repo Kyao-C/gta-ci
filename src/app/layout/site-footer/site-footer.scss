@@ -1,0 +1,68 @@
+.site-footer {
+  color: #fff;
+  background: var(--gta-dark);
+}
+
+.logo-chip {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.logo-chip img {
+  display: block;
+  width: auto;
+  height: 3.4rem;
+}
+
+h2 {
+  margin-bottom: 1.2rem;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.7rem;
+  color: rgb(255 255 255 / 75%);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+a {
+  transition: color 160ms ease;
+}
+
+a:hover {
+  color: var(--gta-accent);
+}
+
+.contact {
+  display: grid;
+  gap: 0.95rem;
+  color: rgb(255 255 255 / 80%);
+  font-size: 0.875rem;
+  font-style: normal;
+}
+
+.contact p {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.contact app-icon {
+  margin-top: 0.15rem;
+  color: var(--gta-accent);
+}
+
+.bottom {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.78rem;
+}

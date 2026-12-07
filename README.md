@@ -34,7 +34,11 @@ To build the project run:
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This will compile your project and store the build artifacts in the `dist/` directory. The build is prerendered (`outputMode: static`): every route, including the demo news articles, is exported as static HTML for SEO. Deploy `dist/gta-ci/browser` on any static host.
+
+## Connecting a backend
+
+Contact, quotation and shipment-tracking forms are validated on the frontend only. Set the `API_BASE_URL` token (`src/app/core/config/api.config.ts`) to enable submission; while it is empty, forms report that nothing was sent instead of simulating success.
 
 ## Running unit tests
 

@@ -1,0 +1,32 @@
+<section class="relative isolate overflow-hidden bg-gta-dark text-white on-dark">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <app-photo [id]="image()" [alt]="imageAlt()" [priority]="true" sizes="100vw" />
+    <div class="absolute inset-0 bg-gradient-to-r from-gta-dark/95 via-gta-dark/80 to-gta-dark/40"></div>
+  </div>
+  <div class="wrap py-16 md:py-24">
+    @if (crumbs().length) {
+      <nav aria-label="Fil d’Ariane" class="mb-8 text-sm text-white/75">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a routerLink="/" class="hover:text-gta-accent">Accueil</a></li>
+          @for (crumb of crumbs(); track crumb.label) {
+            <li aria-hidden="true">/</li>
+            <li>
+              @if (crumb.link) {
+                <a [routerLink]="crumb.link" class="hover:text-gta-accent">{{ crumb.label }}</a>
+              } @else {
+                <span aria-current="page" class="text-white">{{ crumb.label }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+    <div class="rise-in max-w-3xl">
+      <span class="eyebrow">{{ eyebrow() }}</span>
+      <h1 class="mt-4 text-[clamp(2.1rem,5vw,3.6rem)]">{{ title() }}</h1>
+      @if (description()) {
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{{ description() }}</p>
+      }
+    </div>
+  </div>
+</section>

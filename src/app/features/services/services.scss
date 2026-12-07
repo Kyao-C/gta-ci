@@ -1,0 +1,41 @@
+.subnav {
+  position: sticky;
+  z-index: 40;
+  top: 4.1rem;
+  border-bottom: 1px solid var(--gta-mist);
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(10px);
+}
+
+.subnav ul {
+  display: flex;
+  margin: 0;
+  padding: 0.35rem 0;
+  gap: 0.4rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.subnav a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  color: #34483d;
+  font-size: 0.82rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.subnav a:hover {
+  color: #fff;
+  background: var(--gta);
+}
+
+.service {
+  scroll-margin-top: 9rem;
+  border-color: var(--gta-mist);
+}

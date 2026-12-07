@@ -1,0 +1,205 @@
+<app-page-hero
+  eyebrow="Demande de cotation"
+  title="Obtenez une proposition adaptée à votre opération."
+  description="Renseignez votre besoin en quelques étapes : nos équipes étudient votre demande."
+  [image]="photos.terminal"
+  imageAlt="Vue aérienne d’un terminal à conteneurs"
+  [crumbs]="crumbs"
+/>
+
+<section class="section">
+  <div class="wrap max-w-4xl">
+    @if (status() === 'success') {
+      <div class="rounded-3xl border border-gta-mist bg-white p-10 text-center shadow-lg" role="status">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gta-mist text-gta"><app-icon name="check" [size]="32" /></span>
+        <h2 class="mt-6 text-3xl text-gta-dark">Demande transmise</h2>
+        <p class="mt-3 text-muted">Merci : nos équipes étudient votre demande et reviendront vers vous.</p>
+        <a routerLink="/" class="btn btn-primary mt-8">Retour à l’accueil</a>
+      </div>
+    } @else {
+      <div class="mb-8" aria-label="Progression de la demande">
+        <ol class="grid list-none grid-cols-6 gap-2 p-0">
+          @for (label of steps; track label; let i = $index) {
+            <li class="text-center">
+              <button
+                type="button"
+                class="step"
+                [class.done]="i < step()"
+                [class.current]="i === step()"
+                [attr.aria-current]="i === step() ? 'step' : null"
+                [disabled]="i >= step()"
+                (click)="goTo(i)"
+              >
+                <span class="dot">@if (i < step()) { <app-icon name="check" [size]="14" /> } @else { {{ i + 1 }} }</span>
+                <span class="hidden text-xs font-bold sm:block">{{ label }}</span>
+              </button>
+            </li>
+          }
+        </ol>
+        <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-gta-mist" role="progressbar" [attr.aria-valuenow]="step() + 1" aria-valuemin="1" [attr.aria-valuemax]="steps.length" [attr.aria-label]="'Étape ' + (step() + 1) + ' sur ' + steps.length">
+          <div class="h-full rounded-full bg-gta-secondary transition-all duration-500" [style.width.%]="progress()"></div>
+        </div>
+        <p class="mt-3 text-sm font-bold text-gta">Étape {{ step() + 1 }} sur {{ steps.length }} — {{ steps[step()] }}</p>
+      </div>
+
+      <form class="rounded-3xl border border-gta-mist bg-white p-6 shadow-lg sm:p-10" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @switch (step()) {
+          @case (0) {
+            <fieldset formGroupName="applicant" class="grid gap-5 sm:grid-cols-2">
+              <legend class="mb-5 text-2xl font-extrabold text-gta-dark">Vos informations</legend>
+              <div class="field">
+                <label class="label" for="q-name">Nom et prénom *</label>
+                <input id="q-name" class="input" formControlName="fullName" autocomplete="name" [attr.aria-invalid]="invalid('applicant.fullName')" />
+                @if (invalid('applicant.fullName')) { <span class="field-error">Indiquez votre nom (3 caractères minimum).</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-company">Entreprise *</label>
+                <input id="q-company" class="input" formControlName="company" autocomplete="organization" [attr.aria-invalid]="invalid('applicant.company')" />
+                @if (invalid('applicant.company')) { <span class="field-error">Indiquez votre entreprise.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-email">Adresse e-mail *</label>
+                <input id="q-email" type="email" class="input" formControlName="email" autocomplete="email" [attr.aria-invalid]="invalid('applicant.email')" />
+                @if (invalid('applicant.email')) { <span class="field-error">Saisissez une adresse e-mail valide.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-phone">Téléphone *</label>
+                <input id="q-phone" type="tel" class="input" formControlName="phone" autocomplete="tel" placeholder="+225 …" [attr.aria-invalid]="invalid('applicant.phone')" />
+                @if (invalid('applicant.phone')) { <span class="field-error">Saisissez un numéro valide.</span> }
+              </div>
+            </fieldset>
+          }
+          @case (1) {
+            <fieldset formGroupName="service">
+              <legend class="mb-5 text-2xl font-extrabold text-gta-dark">Quel type de prestation ?</legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                @for (item of services; track item) {
+                  <label class="choice">
+                    <input type="radio" formControlName="type" [value]="item" />
+                    <span>{{ item }}</span>
+                  </label>
+                }
+              </div>
+              @if (invalid('service.type')) { <p class="field-error mt-3">Sélectionnez un type de prestation.</p> }
+            </fieldset>
+          }
+          @case (2) {
+            <fieldset formGroupName="cargo" class="grid gap-5 sm:grid-cols-2">
+              <legend class="mb-5 text-2xl font-extrabold text-gta-dark">Votre marchandise</legend>
+              <div class="field sm:col-span-2">
+                <label class="label" for="q-nature">Nature de la marchandise *</label>
+                <input id="q-nature" class="input" formControlName="nature" [attr.aria-invalid]="invalid('cargo.nature')" />
+                @if (invalid('cargo.nature')) { <span class="field-error">Décrivez la marchandise.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-weight">Poids (kg) *</label>
+                <input id="q-weight" type="number" min="0" step="any" inputmode="decimal" class="input" formControlName="weightKg" [attr.aria-invalid]="invalid('cargo.weightKg')" />
+                @if (invalid('cargo.weightKg')) { <span class="field-error">Indiquez un poids supérieur à 0.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-volume">Volume (m³) <span class="opt">(facultatif)</span></label>
+                <input id="q-volume" type="number" min="0" step="any" inputmode="decimal" class="input" formControlName="volumeM3" />
+              </div>
+              <div class="field">
+                <label class="label" for="q-packages">Nombre de colis *</label>
+                <input id="q-packages" type="number" min="1" step="1" inputmode="numeric" class="input" formControlName="packages" [attr.aria-invalid]="invalid('cargo.packages')" />
+                @if (invalid('cargo.packages')) { <span class="field-error">Indiquez au moins 1 colis.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-container">Type de conteneur <span class="opt">(si applicable)</span></label>
+                <select id="q-container" class="input" formControlName="containerType">
+                  @for (item of containers; track item) { <option [value]="item">{{ item }}</option> }
+                </select>
+              </div>
+            </fieldset>
+          }
+          @case (3) {
+            <fieldset formGroupName="route" class="grid gap-5 sm:grid-cols-2">
+              <legend class="mb-5 text-2xl font-extrabold text-gta-dark">Votre transport</legend>
+              <div class="field">
+                <label class="label" for="q-oc">Pays d’origine *</label>
+                <input id="q-oc" class="input" formControlName="originCountry" [attr.aria-invalid]="invalid('route.originCountry')" />
+                @if (invalid('route.originCountry')) { <span class="field-error">Champ obligatoire.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-op">Ville ou port de départ *</label>
+                <input id="q-op" class="input" formControlName="originPlace" [attr.aria-invalid]="invalid('route.originPlace')" />
+                @if (invalid('route.originPlace')) { <span class="field-error">Champ obligatoire.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-dc">Pays de destination *</label>
+                <input id="q-dc" class="input" formControlName="destinationCountry" [attr.aria-invalid]="invalid('route.destinationCountry')" />
+                @if (invalid('route.destinationCountry')) { <span class="field-error">Champ obligatoire.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-dp">Ville ou port d’arrivée *</label>
+                <input id="q-dp" class="input" formControlName="destinationPlace" [attr.aria-invalid]="invalid('route.destinationPlace')" />
+                @if (invalid('route.destinationPlace')) { <span class="field-error">Champ obligatoire.</span> }
+              </div>
+              <div class="field">
+                <label class="label" for="q-date">Date prévisionnelle <span class="opt">(facultatif)</span></label>
+                <input id="q-date" type="date" class="input" formControlName="expectedDate" />
+              </div>
+            </fieldset>
+          }
+          @case (4) {
+            <fieldset formGroupName="extra">
+              <legend class="mb-5 text-2xl font-extrabold text-gta-dark">Informations complémentaires</legend>
+              <div class="field">
+                <label class="label" for="q-notes">Description de votre besoin <span class="opt">(facultatif)</span></label>
+                <textarea id="q-notes" class="input" rows="6" formControlName="notes" placeholder="Contraintes de délai, incoterm, documents disponibles…"></textarea>
+              </div>
+              <p class="alert alert-info mt-5 text-sm">
+                L’envoi de documents n’est pas encore disponible sur ce site. Vous pourrez transmettre vos pièces par
+                e-mail à <a class="font-bold underline" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+                après l’étude de votre demande.
+              </p>
+            </fieldset>
+          }
+          @case (5) {
+            @let q = payload();
+            <h2 class="mb-5 text-2xl font-extrabold text-gta-dark">Récapitulatif de votre demande</h2>
+            <dl class="grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
+              <div><dt class="font-bold text-gta">Demandeur</dt><dd class="text-muted">{{ q.applicant.fullName }} — {{ q.applicant.company }}</dd></div>
+              <div><dt class="font-bold text-gta">Contact</dt><dd class="break-all text-muted">{{ q.applicant.email }} · {{ q.applicant.phone }}</dd></div>
+              <div><dt class="font-bold text-gta">Prestation</dt><dd class="text-muted">{{ q.service }}</dd></div>
+              <div><dt class="font-bold text-gta">Marchandise</dt><dd class="text-muted">{{ q.cargo.nature }}</dd></div>
+              <div><dt class="font-bold text-gta">Poids / volume / colis</dt><dd class="text-muted">{{ q.cargo.weightKg }} kg · {{ q.cargo.volumeM3 ?? 'n/c' }} m³ · {{ q.cargo.packages }} colis</dd></div>
+              <div><dt class="font-bold text-gta">Conteneur</dt><dd class="text-muted">{{ q.cargo.containerType }}</dd></div>
+              <div><dt class="font-bold text-gta">Départ</dt><dd class="text-muted">{{ q.route.originPlace }}, {{ q.route.originCountry }}</dd></div>
+              <div><dt class="font-bold text-gta">Arrivée</dt><dd class="text-muted">{{ q.route.destinationPlace }}, {{ q.route.destinationCountry }}</dd></div>
+              <div><dt class="font-bold text-gta">Date prévisionnelle</dt><dd class="text-muted">{{ q.route.expectedDate || 'Non précisée' }}</dd></div>
+              <div class="sm:col-span-2"><dt class="font-bold text-gta">Description</dt><dd class="text-muted">{{ q.notes || 'Aucune' }}</dd></div>
+            </dl>
+
+            <div class="mt-6" aria-live="polite">
+              @if (status() === 'error') {
+                <div class="alert alert-error" role="alert">
+                  <strong>Votre demande n’a pas été transmise.</strong> {{ errorMessage() }}
+                  <span class="mt-2 block">
+                    Vous pouvez l’envoyer par e-mail :
+                    <a class="font-bold underline" [href]="mailto()">ouvrir mon application e-mail avec la demande pré-remplie</a>
+                    ou appeler le <a class="font-bold underline" [href]="'tel:' + contact.phoneLink">{{ contact.phone }}</a>.
+                  </span>
+                </div>
+              }
+            </div>
+          }
+        }
+
+        <div class="mt-9 flex flex-col-reverse gap-3 border-t border-gta-mist pt-6 sm:flex-row sm:justify-between">
+          <button type="button" class="btn btn-outline" [class.invisible]="step() === 0" (click)="previous()">
+            <app-icon name="chevron-left" [size]="18" /> Précédent
+          </button>
+          @if (step() < steps.length - 1) {
+            <button type="button" class="btn btn-primary" (click)="next()">Continuer <app-icon name="arrow-right" [size]="18" /></button>
+          } @else {
+            <button type="submit" class="btn btn-accent" [disabled]="status() === 'sending'">
+              {{ status() === 'sending' ? 'Envoi en cours…' : 'Envoyer ma demande' }}
+            </button>
+          }
+        </div>
+      </form>
+    }
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<section class="relative isolate overflow-hidden bg-gta-dark py-20 text-white on-dark md:py-28" aria-labelledby="cta-title">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <app-photo [id]="image" alt="" sizes="100vw" />
+    <div class="absolute inset-0 bg-gta-dark/85"></div>
+  </div>
+  <div class="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <div>
+      <span class="eyebrow">Parlons de votre projet</span>
+      <h2 id="cta-title" class="mt-4 text-[clamp(1.9rem,3.8vw,3rem)]">{{ title() }}</h2>
+      <p class="mt-5 max-w-2xl text-lg text-white/85">{{ description() }}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+      <a routerLink="/devis" class="btn btn-accent">Demander une cotation <app-icon name="arrow-right" [size]="18" /></a>
+      <a routerLink="/contact" class="btn btn-outline-light">Nous contacter</a>
+    </div>
+  </div>
+</section>

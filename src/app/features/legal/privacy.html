@@ -1,0 +1,36 @@
+<app-page-hero eyebrow="Données personnelles" title="Politique de confidentialité" [image]="photos.warehouse" imageAlt="Entrepôt logistique" [crumbs]="crumbs" />
+
+<section class="section">
+  <div class="wrap max-w-3xl leading-relaxed text-muted">
+    <h2 class="text-2xl text-gta-dark">Données collectées</h2>
+    <p class="mt-4">
+      Les formulaires de contact et de demande de devis permettent de saisir des informations d’identification et
+      professionnelles (nom, entreprise, e-mail, téléphone) ainsi que les caractéristiques de votre opération. Ces
+      informations ne sont utilisées que pour répondre à votre demande.
+    </p>
+
+    <h2 class="mt-10 text-2xl text-gta-dark">Transmission des formulaires</h2>
+    <p class="mt-4">
+      À ce stade, les formulaires ne sont pas encore reliés à un service d’envoi : aucune donnée n’est transmise ou
+      enregistrée par le site. Si vous choisissez d’envoyer votre demande par e-mail, elle est adressée à
+      {{ contact.email }} depuis votre propre messagerie.
+    </p>
+
+    <h2 class="mt-10 text-2xl text-gta-dark">Services tiers</h2>
+    <p class="mt-4">
+      Le site charge des polices (Google Fonts), des photographies (Unsplash) et une carte (Google Maps) depuis des
+      services tiers, qui peuvent recevoir votre adresse IP lors de l’affichage de ces contenus.
+    </p>
+
+    <h2 class="mt-10 text-2xl text-gta-dark">Vos droits</h2>
+    <p class="mt-4">
+      Vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à
+      {{ contact.email }}.
+    </p>
+
+    <p class="alert alert-info mt-10">
+      Version de démonstration : ce texte devra être validé par GTA, notamment au regard de la réglementation
+      ivoirienne applicable à la protection des données à caractère personnel, avant la mise en production.
+    </p>
+  </div>
+</section>

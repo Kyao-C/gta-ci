@@ -1,0 +1,84 @@
+<app-page-hero
+  eyebrow="Nos engagements"
+  title="Qualité, conformité et éthique professionnelle."
+  description="Une politique qualité et anti-corruption qui s’applique à l’ensemble des collaborateurs, dirigeants, prestataires et sous-traitants de GTA."
+  [image]="photos.team"
+  imageAlt="Équipe de professionnels en réunion"
+  [crumbs]="crumbs"
+/>
+
+<section id="politique" class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+    <div appReveal>
+      <span class="eyebrow">Politique qualité</span>
+      <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] text-gta-dark">Une démarche qualité inspirée des normes internationales.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        En tant que commissionnaire en douane agréé, GTA s’est toujours souciée de la qualité de ses prestations et de
+        la prévention de la corruption. Elle a mis en place une démarche qualité selon la norme ISO 9001 version 2015,
+        enrichie par les bonnes pratiques de la norme ISO 37001 version 2025.
+      </p>
+      <div class="alert alert-info mt-6">
+        <strong>Information importante :</strong> cette démarche s’inspire de ces normes. GTA ne se présente pas comme
+        une entreprise certifiée ISO.
+      </div>
+      <h3 class="mt-10 text-xl text-gta-dark">Objectifs stratégiques</h3>
+      <ul class="mt-4 grid list-none gap-3 p-0">
+        @for (item of objectives; track item) {
+          <li class="flex items-start gap-3 text-muted"><app-icon name="check" [size]="20" class="mt-0.5 text-gta-secondary" /> {{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <aside appReveal [delay]="100" class="self-start rounded-3xl bg-gta-dark p-8 text-white on-dark md:p-10">
+      <span class="grid h-14 w-14 place-items-center rounded-xl bg-gta-accent text-gta-dark"><app-icon name="file" [size]="28" /></span>
+      <h2 class="mt-6 text-2xl">Document officiel</h2>
+      <p class="mt-3 text-sm leading-relaxed text-white/80">
+        Politique qualité et anti-corruption — Réf. ENR-PM1-002, version 01, datée du 12 mai 2025 et signée du
+        Directeur Général.
+      </p>
+      <a class="btn btn-accent mt-7 w-full" [href]="contact.policyUrl" target="_blank" rel="noopener noreferrer">
+        Consulter le document officiel <app-icon name="external" [size]="18" />
+        <span class="sr-only">(ouvre un nouvel onglet)</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<section class="section bg-gta-gray">
+  <div class="wrap">
+    <div appReveal><app-section-header eyebrow="Nos principes" title="Huit engagements au quotidien" align="center" /></div>
+    <ul class="mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <li appReveal [delay]="(i % 4) * 80" class="rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-gta-mist text-gta"><app-icon [name]="pillar.icon" [size]="24" /></span>
+          <h3 class="mt-5 text-lg text-gta-dark">{{ pillar.title }}</h3>
+          <p class="mt-2 text-sm text-muted">{{ pillar.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div appReveal>
+      <span class="eyebrow">Engagement anti-corruption</span>
+      <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] text-gta-dark">Tolérance zéro.</h2>
+      <p class="mt-6 leading-relaxed text-muted">
+        Cette politique s’applique à tous les employés, dirigeants, prestataires, sous-traitants et toute autre partie
+        travaillant pour ou au nom de Général Transit Abidjan. GTA s’engage à mettre en place les ressources nécessaires
+        pour conduire ses activités dans un environnement sain et intègre.
+      </p>
+    </div>
+    <div appReveal [delay]="100">
+      <h3 class="text-xl text-gta-dark">Pour concrétiser ces axes, nous insistons sur :</h3>
+      <ul class="mt-5 grid list-none gap-3 p-0">
+        @for (item of axes; track item) {
+          <li class="flex items-start gap-3 rounded-xl border border-gta-mist p-4 text-sm text-muted"><app-icon name="shield" [size]="20" class="mt-0.5 flex-none text-gta" /> {{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<app-cta-section title="Une question sur nos engagements ou sur votre projet ?" />

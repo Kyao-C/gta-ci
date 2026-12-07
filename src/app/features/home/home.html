@@ -1,0 +1,234 @@
+<!-- 1. Hero -->
+<section class="hero on-dark" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <app-photo [id]="photos.port" alt="" [priority]="true" sizes="100vw" />
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="wrap hero-content">
+    <p class="eyebrow rise-in">Général Transit Abidjan</p>
+    <h1 id="hero-title" class="rise-in mt-5 text-[clamp(2.2rem,5.6vw,4.5rem)] text-white [animation-delay:120ms]">
+      Vos opérations de transit et de logistique, notre expertise au quotidien.
+    </h1>
+    <p class="rise-in mt-6 max-w-2xl text-base leading-relaxed text-white/85 [animation-delay:240ms] md:text-xl">
+      Des solutions intégrées de transit, de dédouanement et de transport pour accompagner vos opérations
+      d’importation et d’exportation en toute confiance.
+    </p>
+    <div class="rise-in mt-9 flex flex-col gap-3 [animation-delay:360ms] sm:flex-row">
+      <a routerLink="/services" class="btn btn-accent">Découvrir nos services <app-icon name="arrow-right" [size]="18" /></a>
+      <a routerLink="/devis" class="btn btn-outline-light">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Bandeau de confiance -->
+<section class="wrap relative z-10 -mt-10 md:-mt-14" aria-label="Informations clés">
+  <ul class="grid list-none gap-px overflow-hidden rounded-2xl bg-gta-mist p-0 shadow-[0_24px_60px_rgb(11_61_37/0.16)] sm:grid-cols-2 lg:grid-cols-4">
+    @for (item of trust; track item.label) {
+      <li class="flex items-start gap-4 bg-white p-6">
+        <span class="grid h-11 w-11 flex-none place-items-center rounded-xl bg-gta-mist text-gta"><app-icon [name]="item.icon" [size]="22" /></span>
+        <span class="text-sm font-bold leading-snug text-gta-dark">{{ item.label }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- 3. Présentation -->
+<section class="section" aria-labelledby="about-title">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div appReveal>
+      <span class="eyebrow">Qui sommes-nous</span>
+      <h2 id="about-title" class="mt-4 text-[clamp(1.9rem,3.6vw,2.9rem)] text-gta-dark">
+        Votre partenaire de confiance en transit et commerce international.
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        Commissionnaire en douane agréé, Général Transit Abidjan est une société spécialisée dans le transport et le
+        transit aérien, maritime, routier et ferroviaire. Créée en 2016, elle est dirigée par des professionnels
+        ayant acquis de nombreuses années d’expérience dans le transit, la logistique et le commerce international.
+      </p>
+      <p class="mt-4 leading-relaxed text-muted">
+        GTA propose un service personnalisé, tenant compte des exigences de votre activité et optimisant les coûts,
+        les délais et la qualité de service, avec le soutien de son réseau de partenaires.
+      </p>
+      <ul class="mt-7 grid list-none gap-3 p-0 text-sm font-semibold text-gta-dark sm:grid-cols-2">
+        <li class="flex items-center gap-2.5"><app-icon name="check" [size]="18" class="text-gta-secondary" /> Expertise du transit</li>
+        <li class="flex items-center gap-2.5"><app-icon name="check" [size]="18" class="text-gta-secondary" /> Accompagnement sur mesure</li>
+        <li class="flex items-center gap-2.5"><app-icon name="check" [size]="18" class="text-gta-secondary" /> Réseau de partenaires</li>
+        <li class="flex items-center gap-2.5"><app-icon name="check" [size]="18" class="text-gta-secondary" /> Entreprises de tous secteurs</li>
+      </ul>
+      <a routerLink="/a-propos" class="btn btn-primary mt-9">En savoir plus <app-icon name="arrow-right" [size]="18" /></a>
+    </div>
+    <div appReveal [delay]="120" class="relative">
+      <div class="aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[5/4] lg:aspect-[4/5]">
+        <app-photo [id]="photos.terminal" alt="Vue aérienne d’un terminal à conteneurs" sizes="(min-width:1024px) 45vw, 100vw" />
+      </div>
+      <div class="badge absolute -bottom-6 left-6 right-6 rounded-2xl bg-gta-dark p-5 text-white shadow-xl sm:left-auto sm:max-w-xs">
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-gta-accent">Depuis 2016</p>
+        <p class="mt-1 font-bold">Un partenaire local, indépendant et professionnel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Expertises -->
+<section class="section bg-gta-gray">
+  <div class="wrap">
+    <div appReveal><app-section-header eyebrow="Nos expertises" title="Des compétences au service de vos opérations" description="Quatre grands domaines d’expertise pour couvrir l’essentiel de vos besoins en transit et en transport." /></div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      @for (service of services; track service.title; let i = $index) {
+        <app-service-card appReveal [delay]="i * 90" [service]="service" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 5. Modes de transport -->
+<section class="section">
+  <div class="wrap">
+    <div appReveal><app-section-header eyebrow="Nos modes de transport" title="Maritime, aérien, routier, ferroviaire" description="Le mode de transport est choisi selon la nature de vos marchandises, vos délais et vos destinations." /></div>
+    <ul class="mt-12 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      @for (mode of modes; track mode.label; let i = $index) {
+        <li appReveal [delay]="i * 90">
+          <a class="mode group" routerLink="/services" [fragment]="mode.fragment">
+            <app-photo [id]="mode.image" [alt]="mode.imageAlt" sizes="(min-width:1024px) 25vw, 50vw" />
+            <span class="mode-shade"></span>
+            <span class="mode-body">
+              <app-icon [name]="mode.icon" [size]="28" />
+              <span class="mt-3 block text-2xl font-extrabold">{{ mode.label }}</span>
+              <span class="mode-text">{{ mode.description }}</span>
+              <span class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gta-accent">Découvrir <app-icon name="arrow-right" [size]="16" /></span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Domaines d'intervention -->
+<section class="section bg-gta-mist">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+    <div appReveal>
+      <app-section-header eyebrow="Domaines d’intervention" title="Là où GTA vous accompagne" description="Des prestations de transit, de dédouanement et de transport pour vos flux d’importation et d’exportation." />
+      <p class="mt-6 rounded-xl border border-gta-secondary/20 bg-white p-4 text-sm text-muted">
+        Les régimes et prestations douanières spécifiques sont étudiés au cas par cas, dans le respect de la réglementation applicable. Contactez-nous pour confirmer votre besoin.
+      </p>
+    </div>
+    <ul class="grid list-none gap-3 p-0 sm:grid-cols-2">
+      @for (area of areas; track area; let i = $index) {
+        <li appReveal [delay]="i * 50" class="flex items-center gap-4 rounded-xl border border-gta/10 bg-white p-4 font-semibold text-gta-dark transition hover:-translate-y-0.5 hover:border-gta/40 hover:shadow-md">
+          <span class="grid h-9 w-9 flex-none place-items-center rounded-lg bg-gta text-white"><app-icon name="check" [size]="18" /></span>
+          {{ area }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 7. Moyens logistiques -->
+<section class="section">
+  <div class="wrap">
+    <div appReveal class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <app-section-header eyebrow="Nos moyens logistiques" title="Des équipes, un réseau et des infrastructures partenaires" description="Photographies illustratives. Les moyens propres de GTA et ceux de ses partenaires sont détaillés sur la page dédiée." />
+      <a routerLink="/moyens-logistiques" class="btn btn-outline flex-none">Voir nos moyens <app-icon name="arrow-right" [size]="18" /></a>
+    </div>
+    <div appReveal class="mt-12"><app-gallery [images]="gallery" /></div>
+  </div>
+</section>
+
+<!-- 8. Pourquoi GTA -->
+<section class="section bg-gta-gray">
+  <div class="wrap">
+    <div appReveal><app-section-header eyebrow="Pourquoi choisir GTA ?" title="Une approche fondée sur l’expertise et la confiance" align="center" /></div>
+    <ul class="mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      @for (item of why; track item.title; let i = $index) {
+        <li appReveal [delay]="(i % 4) * 80" class="rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-gta-mist text-gta"><app-icon [name]="item.icon" [size]="24" /></span>
+          <h3 class="mt-5 text-lg text-gta-dark">{{ item.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{{ item.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 9. Engagements qualité -->
+<section class="section bg-gta-dark text-white on-dark">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+    <div appReveal>
+      <app-section-header [light]="true" eyebrow="Nos engagements qualité" title="Qualité, conformité et éthique au cœur de nos pratiques" description="GTA a mis en place une démarche qualité inspirée de la norme ISO 9001:2015, enrichie des bonnes pratiques d’ISO 37001:2025, selon sa politique qualité et anti-corruption." />
+      <p class="mt-5 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/80">
+        Il s’agit d’une démarche d’inspiration : GTA ne se présente pas comme certifiée ISO.
+      </p>
+      <a routerLink="/engagements" fragment="politique" class="btn btn-accent mt-8">Consulter notre politique qualité et anti-corruption</a>
+    </div>
+    <ul class="grid list-none gap-3 p-0 sm:grid-cols-2">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <li appReveal [delay]="(i % 2) * 80" class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10">
+          <span class="grid h-11 w-11 flex-none place-items-center rounded-lg bg-gta-accent/15 text-gta-accent"><app-icon [name]="pillar.icon" [size]="22" /></span>
+          <span>
+            <span class="block font-bold">{{ pillar.title }}</span>
+            <span class="mt-1 block text-sm text-white/70">{{ pillar.text }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 10. Vision -->
+<section class="relative isolate overflow-hidden py-28 text-white on-dark md:py-40" aria-labelledby="vision-title">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <app-photo [id]="photos.port" alt="" sizes="100vw" />
+    <div class="absolute inset-0 bg-gradient-to-r from-gta-dark/95 via-gta-dark/70 to-transparent"></div>
+  </div>
+  <div class="wrap">
+    <div appReveal class="max-w-2xl">
+      <span class="eyebrow">Notre vision</span>
+      <h2 id="vision-title" class="mt-4 text-[clamp(2rem,4.6vw,3.6rem)]">Construire aujourd’hui la logistique de demain.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/85">
+        GTA a pour vision de devenir le leader du secteur du transit en Côte d’Ivoire d’ici 2030, en conquérant de
+        nouveaux marchés et en améliorant en continu la qualité de ses activités.
+      </p>
+      <a routerLink="/a-propos" fragment="vision" class="link-arrow mt-8 !text-gta-accent">Découvrir notre vision <app-icon name="arrow-right" [size]="18" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Partenaires -->
+<section class="section">
+  <div class="wrap">
+    <div appReveal><app-section-header eyebrow="Nos partenaires" title="Un réseau de partenaires pour vos opérations" align="center" description="Les logos des partenaires officiels seront affichés ici dès leur confirmation par GTA." /></div>
+    <ul class="mt-12 grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-3 lg:grid-cols-6">
+      @for (partner of partners; track partner.name) {
+        <li class="grid h-28 place-items-center rounded-xl border border-gta-mist bg-white p-4">
+          <img [src]="partner.logoUrl" [alt]="partner.name" loading="lazy" class="max-h-16 w-auto object-contain" />
+        </li>
+      } @empty {
+        @for (slot of partnerSlots; track slot) {
+          <li class="grid h-28 place-items-center rounded-xl border-2 border-dashed border-gta/25 bg-gta-gray p-3 text-center text-xs font-semibold text-muted">
+            Emplacement partenaire<br />(logo à fournir)
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-section />
+
+<!-- 13. Contact -->
+<section class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <div appReveal>
+      <app-section-header eyebrow="Contact" title="Nous sommes à Treichville" description="Rendez-nous visite ou contactez nos équipes pour échanger sur votre projet." />
+      <address class="mt-8 grid gap-5 not-italic">
+        <p class="flex gap-4"><app-icon name="map-pin" [size]="22" class="text-gta" /><span><strong class="block">Adresse</strong>{{ contact.address }}<br />{{ contact.postalBox }}</span></p>
+        <p class="flex gap-4"><app-icon name="phone" [size]="22" class="text-gta" /><span><strong class="block">Téléphone</strong><a class="hover:text-gta hover:underline" [href]="'tel:' + contact.phoneLink">{{ contact.phone }}</a></span></p>
+        <p class="flex gap-4"><app-icon name="mail" [size]="22" class="text-gta" /><span><strong class="block">E-mail</strong><a class="break-all hover:text-gta hover:underline" [href]="'mailto:' + contact.email">{{ contact.email }}</a></span></p>
+        <p class="flex gap-4"><app-icon name="clock" [size]="22" class="text-gta" /><span><strong class="block">Horaires</strong>{{ contact.hours }}</span></p>
+      </address>
+      <a routerLink="/contact" class="btn btn-primary mt-8">Écrire à nos équipes <app-icon name="arrow-right" [size]="18" /></a>
+    </div>
+    <div appReveal [delay]="120"><app-location-map /></div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+<app-page-hero
+  eyebrow="Contact"
+  title="Parlons de votre projet."
+  description="Nos équipes sont à votre écoute à Treichville pour étudier vos besoins en transit, dédouanement et transport."
+  [image]="photos.port"
+  imageAlt="Terminal portuaire"
+  [crumbs]="crumbs"
+/>
+
+<section class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+    <div>
+      <h2 class="text-3xl text-gta-dark">Nos coordonnées</h2>
+      <address class="mt-8 grid gap-6 not-italic">
+        <p class="flex gap-4"><span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gta-mist text-gta"><app-icon name="map-pin" [size]="22" /></span><span><strong class="block text-gta-dark">Adresse</strong><span class="text-muted">{{ contact.address }}<br />{{ contact.postalBox }}</span></span></p>
+        <p class="flex gap-4"><span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gta-mist text-gta"><app-icon name="phone" [size]="22" /></span><span><strong class="block text-gta-dark">Téléphone</strong><a class="text-muted hover:text-gta hover:underline" [href]="'tel:' + contact.phoneLink">{{ contact.phone }}</a></span></p>
+        <p class="flex gap-4"><span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gta-mist text-gta"><app-icon name="mail" [size]="22" /></span><span><strong class="block text-gta-dark">E-mail</strong><a class="break-all text-muted hover:text-gta hover:underline" [href]="'mailto:' + contact.email">{{ contact.email }}</a></span></p>
+        <p class="flex gap-4"><span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gta-mist text-gta"><app-icon name="clock" [size]="22" /></span><span><strong class="block text-gta-dark">Horaires d’ouverture</strong><span class="text-muted">{{ contact.hours }}</span></span></p>
+      </address>
+    </div>
+
+    <form class="rounded-3xl border border-gta-mist bg-white p-6 shadow-lg sm:p-9" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="form-title">
+      <h2 id="form-title" class="text-2xl text-gta-dark">Envoyez-nous un message</h2>
+      <p class="mt-2 text-sm text-muted">Les champs marqués d’un astérisque (*) sont obligatoires.</p>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-2">
+        <div class="field">
+          <label class="label" for="c-name">Nom et prénom *</label>
+          <input id="c-name" class="input" formControlName="fullName" autocomplete="name" [attr.aria-invalid]="invalid('fullName')" aria-describedby="c-name-err" />
+          @if (invalid('fullName')) { <span id="c-name-err" class="field-error">Indiquez votre nom (3 caractères minimum).</span> }
+        </div>
+        <div class="field">
+          <label class="label" for="c-company">Entreprise <span class="opt">(facultatif)</span></label>
+          <input id="c-company" class="input" formControlName="company" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label class="label" for="c-email">Adresse e-mail *</label>
+          <input id="c-email" type="email" class="input" formControlName="email" autocomplete="email" [attr.aria-invalid]="invalid('email')" aria-describedby="c-email-err" />
+          @if (invalid('email')) { <span id="c-email-err" class="field-error">Saisissez une adresse e-mail valide.</span> }
+        </div>
+        <div class="field">
+          <label class="label" for="c-phone">Téléphone <span class="opt">(facultatif)</span></label>
+          <input id="c-phone" type="tel" class="input" formControlName="phone" autocomplete="tel" placeholder="+225 …" [attr.aria-invalid]="invalid('phone')" aria-describedby="c-phone-err" />
+          @if (invalid('phone')) { <span id="c-phone-err" class="field-error">Numéro invalide (chiffres, espaces et + uniquement).</span> }
+        </div>
+        <div class="field">
+          <label class="label" for="c-subject">Objet *</label>
+          <input id="c-subject" class="input" formControlName="subject" [attr.aria-invalid]="invalid('subject')" aria-describedby="c-subject-err" />
+          @if (invalid('subject')) { <span id="c-subject-err" class="field-error">Précisez l’objet de votre message.</span> }
+        </div>
+        <div class="field">
+          <label class="label" for="c-type">Type de demande *</label>
+          <select id="c-type" class="input" formControlName="requestType">
+            @for (type of requestTypes; track type) { <option [value]="type">{{ type }}</option> }
+          </select>
+        </div>
+        <div class="field sm:col-span-2">
+          <label class="label" for="c-message">Message *</label>
+          <textarea id="c-message" class="input" rows="6" formControlName="message" [attr.aria-invalid]="invalid('message')" aria-describedby="c-message-err"></textarea>
+          @if (invalid('message')) { <span id="c-message-err" class="field-error">Votre message doit contenir au moins 10 caractères.</span> }
+        </div>
+      </div>
+
+      <div class="mt-6" aria-live="polite">
+        @if (status() === 'success') {
+          <div class="alert alert-info" role="status"><strong>Message transmis.</strong> Nous reviendrons vers vous rapidement.</div>
+        }
+        @if (status() === 'error') {
+          <div class="alert alert-error" role="alert">
+            <strong>Votre message n’a pas été envoyé.</strong> {{ errorMessage() }}
+            <span class="mt-2 block">
+              Vous pouvez nous écrire directement :
+              <a class="font-bold underline" [href]="mailto()">ouvrir mon application e-mail avec le message pré-rempli</a>
+              ou appeler le <a class="font-bold underline" [href]="'tel:' + contact.phoneLink">{{ contact.phone }}</a>.
+            </span>
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto" [disabled]="status() === 'sending'">
+        {{ status() === 'sending' ? 'Envoi en cours…' : 'Envoyer le message' }}
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="pb-20">
+  <div class="wrap"><app-location-map /></div>
+</section>

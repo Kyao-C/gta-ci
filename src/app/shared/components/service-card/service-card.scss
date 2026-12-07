@@ -1,0 +1,29 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.card {
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.card:hover {
+  border-color: #b8d6c2;
+  box-shadow: 0 22px 44px rgb(11 61 37 / 13%);
+  transform: translateY(-6px);
+}
+
+.media {
+  overflow: hidden;
+}
+
+.media app-photo {
+  transition: transform 600ms ease;
+}
+
+.card:hover .media app-photo {
+  transform: scale(1.06);
+}

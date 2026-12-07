@@ -1,0 +1,61 @@
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr]">
+    <div>
+      <a routerLink="/" class="logo-chip" aria-label="Général Transit Abidjan, accueil">
+        <img src="/logo-gta.png" alt="GTA – Général Transit Abidjan" width="410" height="250" />
+      </a>
+      <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/75">
+        Commissionnaire en douane agréé, spécialisé dans le transit et le transport aérien, maritime, routier et ferroviaire.
+      </p>
+      <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gta-accent hover:underline" [href]="contact.policyUrl" target="_blank" rel="noopener noreferrer">
+        Politique qualité et anti-corruption <app-icon name="external" [size]="15" />
+        <span class="sr-only">(ouvre un nouvel onglet)</span>
+      </a>
+    </div>
+
+    <nav aria-label="Liens rapides">
+      <h2>Liens rapides</h2>
+      <ul>
+        <li><a routerLink="/a-propos">À propos</a></li>
+        <li><a routerLink="/services">Nos services</a></li>
+        <li><a routerLink="/moyens-logistiques">Nos moyens logistiques</a></li>
+        <li><a routerLink="/engagements">Nos engagements</a></li>
+        <li><a routerLink="/actualites">Actualités</a></li>
+        <li><a routerLink="/suivi">Suivre mon expédition</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Nos services">
+      <h2>Nos services</h2>
+      <ul>
+        @for (service of services; track service.id) {
+          <li><a routerLink="/services" [fragment]="service.id">{{ service.title }}</a></li>
+        }
+        <li><a routerLink="/devis">Demander un devis</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Coordonnées</h2>
+      <address class="contact">
+        <p>
+          <app-icon name="map-pin" [size]="18" />
+          <a [href]="contact.mapsUrl" target="_blank" rel="noopener noreferrer">{{ contact.address }}<br />{{ contact.postalBox }}</a>
+        </p>
+        <p><app-icon name="phone" [size]="18" /><a [href]="'tel:' + contact.phoneLink">{{ contact.phone }}</a></p>
+        <p><app-icon name="mail" [size]="18" /><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
+        <p><app-icon name="clock" [size]="18" /><span>{{ contact.hours }}</span></p>
+      </address>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="wrap flex flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between">
+      <p>© {{ year }} Général Transit Abidjan. Tous droits réservés. Photographies illustratives.</p>
+      <ul class="flex gap-6">
+        <li><a routerLink="/mentions-legales">Mentions légales</a></li>
+        <li><a routerLink="/confidentialite">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,31 @@
+<ul class="grid list-none auto-rows-[11rem] grid-cols-2 gap-3 p-0 md:auto-rows-[13rem] md:grid-cols-3 md:gap-4">
+  @for (image of images(); track image.id; let i = $index) {
+    <li [class]="i === 0 ? 'col-span-2 row-span-2' : ''">
+      <button type="button" class="tile group" [attr.aria-label]="'Agrandir la photo : ' + image.label" (click)="open(i, $event)">
+        <app-photo [id]="image.id" [alt]="image.alt" sizes="(min-width:768px) 25vw, 50vw" />
+        <span class="caption">{{ image.label }}</span>
+      </button>
+    </li>
+  }
+</ul>
+
+@if (active(); as current) {
+  <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="current.label">
+    <button type="button" class="backdrop" tabindex="-1" aria-hidden="true" (click)="close()"></button>
+    <figure class="stage">
+      <img [src]="photoUrl(current.id, 1800)" [alt]="current.alt" />
+      <figcaption>
+        {{ current.label }} <span aria-live="polite">· {{ (activeIndex() ?? 0) + 1 }} / {{ images().length }}</span>
+      </figcaption>
+    </figure>
+    <button #closeButton type="button" class="control close" aria-label="Fermer la galerie" (click)="close()">
+      <app-icon name="x" [size]="22" />
+    </button>
+    <button type="button" class="control prev" aria-label="Photo précédente" (click)="step(-1)">
+      <app-icon name="chevron-left" [size]="26" />
+    </button>
+    <button type="button" class="control next" aria-label="Photo suivante" (click)="step(1)">
+      <app-icon name="chevron-right" [size]="26" />
+    </button>
+  </div>
+}
